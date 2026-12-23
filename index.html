@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#120f24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>mono</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Login Screen -->
+  <section id="authView" class="auth-screen">
+    <div class="glass auth-card">
+      <div class="brand-mark">mono</div>
+      <p class="brand-sub">Quiet moments, honest thoughts, shared cleanly.</p>
+
+      <button id="btnGoogleLogin" class="btn btn-primary btn-block" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.5a4.7 4.7 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3-4.4 3-7.6z"/><path fill="currentColor" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2.1 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H2.9v2.7A10 10 0 0 0 12 22z"/><path fill="currentColor" d="M6.3 13.8a6 6 0 0 1 0-3.6V7.5H2.9a10 10 0 0 0 0 9l3.4-2.7z"/><path fill="currentColor" d="M12 6c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 2.9 7.5l3.4 2.7C7.1 7.8 9.4 6 12 6z"/></svg>
+        Continue with Google
+      </button>
+
+      <button id="btnFbLogin" class="btn btn-glass btn-block btn-disabled" type="button">
+        Continue with Facebook <span class="pill-soon">Coming soon</span>
+      </button>
+
+      <button id="btnAuthRules" class="link-btn" type="button">Community Rules</button>
+    </div>
+    <footer class="credit">developed by BhoneMyatThway 🇲🇲</footer>
+  </section>
+
+  <!-- Main App -->
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar glass">
+      <div class="topbar-brand">mono</div>
+      <div class="topbar-actions">
+        <button id="btnRefresh" class="icon-btn" type="button" aria-label="Refresh feed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+        <button id="btnTopRules" class="icon-btn" type="button" aria-label="Community Rules">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- HOME -->
+      <section id="tab-home" class="tab-panel active">
+        <div id="feedList" class="stack"></div>
+      </section>
+
+      <!-- MESSAGE -->
+      <section id="tab-message" class="tab-panel">
+        <div id="chatListView" class="stack">
+          <div class="glass search-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="userSearchInput" type="search" placeholder="Search name, @username, or ID (e.g. 10001)" autocomplete="off" />
+          </div>
+          <div id="searchResults" class="stack hidden"></div>
+          <div class="section-label">Messages</div>
+          <div id="convoList" class="stack"></div>
+        </div>
+
+        <div id="chatThreadView" class="chat-thread hidden">
+          <div class="glass chat-header">
+            <button id="btnBackChats" class="icon-btn" type="button" aria-label="Back">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <img id="chatPeerAvatar" class="avatar-sm" alt="" />
+            <div class="chat-peer-info">
+              <div id="chatPeerName" class="peer-name"></div>
+              <div id="chatPeerMeta" class="muted-xs"></div>
+            </div>
+          </div>
+          <div id="chatMessages" class="chat-messages"></div>
+          <form id="chatForm" class="glass chat-composer">
+            <input id="chatInput" type="text" placeholder="Write a message..." maxlength="1000" required />
+            <button class="btn btn-primary btn-sm" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- CREATE -->
+      <section id="tab-create" class="tab-panel">
+        <form id="postForm" class="glass card stack">
+          <div class="card-title">New Post</div>
+          <textarea id="postContent" rows="5" maxlength="1000" placeholder="What's on your mind?"></textarea>
+          <div class="row-between muted-xs">
+            <span>Text only or add a photo</span>
+            <span id="postCharCount">0 / 1000</span>
+          </div>
+
+          <div id="postImagePreviewWrap" class="img-preview-wrap hidden">
+            <img id="postImagePreview" alt="Preview" />
+            <button id="btnRemovePostImg" class="remove-img-btn" type="button" aria-label="Remove image">×</button>
+          </div>
+
+          <label class="btn btn-glass btn-block file-label">
+            <input id="postImageInput" type="file" accept="image/*" hidden />
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            Add Photo
+          </label>
+
+          <label class="toggle-row">
+            <div>
+              <div class="toggle-title">Post anonymously</div>
+              <div class="muted-xs">Your name &amp; profile stay hidden from others.</div>
+            </div>
+            <input id="postAnonToggle" type="checkbox" class="switch" />
+          </label>
+
+          <button id="btnPublishPost" class="btn btn-primary btn-block" type="submit">Publish</button>
+        </form>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="tab-profile" class="tab-panel">
+        <div class="glass card profile-card">
+          <label class="avatar-upload" title="Change profile photo">
+            <img id="myAvatar" class="avatar-lg" alt="Profile photo" />
+            <input id="avatarInput" type="file" accept="image/*" hidden />
+            <span class="avatar-edit-dot">+</span>
+          </label>
+          <h2 id="myDisplayName" class="profile-name">—</h2>
+          <div class="muted-xs">
+            <span id="myUsername">@—</span> · <span id="myNumericId">ID: —</span>
+          </div>
+          <p id="myBio" class="profile-bio">No bio yet.</p>
+
+          <div class="stats-row">
+            <div><strong id="statPosts">0</strong><span>Posts</span></div>
+            <div><strong id="statFollowers">0</strong><span>Followers</span></div>
+            <div><strong id="statFollowing">0</strong><span>Following</span></div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btnEditProfile" class="btn btn-glass btn-sm" type="button">Edit Profile</button>
+            <button id="btnSignOut" class="btn btn-danger-soft btn-sm" type="button">Sign Out</button>
+          </div>
+        </div>
+
+        <div class="sub-tabs glass">
+          <button id="subtabMyPosts" class="sub-tab active" type="button">My Posts</button>
+          <button id="subtabSaved" class="sub-tab" type="button">Saved</button>
+        </div>
+
+        <div id="profilePostsList" class="stack"></div>
+
+        <div class="profile-footer">
+          <button id="btnProfileRules" class="link-btn" type="button">Community Rules</button>
+          <div class="credit">developed by BhoneMyatThway 🇲🇲</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4-tab Bottom Navigation -->
+    <nav class="bottom-nav glass" aria-label="Main navigation">
+      <button class="nav-item active" data-tab="home" type="button">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="message" type="button">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span id="msgBadge" class="badge-dot hidden"></span>
+        </span>
+        <span>Message</span>
+      </button>
+      <button class="nav-item" data-tab="create" type="button">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+        <span>Create</span>
+      </button>
+      <button class="nav-item" data-tab="profile" type="button">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Comments Modal -->
+  <div id="commentsModal" class="modal-overlay hidden">
+    <div class="glass modal-sheet">
+      <div class="modal-head">
+        <h3>Comments</h3>
+        <button id="btnCloseComments" class="icon-btn" type="button">×</button>
+      </div>
+      <div id="commentsList" class="modal-body stack"></div>
+      <form id="commentForm" class="chat-composer modal-foot">
+        <input id="commentInput" type="text" placeholder="Add a comment..." maxlength="500" required />
+        <button class="btn btn-primary btn-sm" type="submit">Post</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="editProfileModal" class="modal-overlay hidden">
+    <form id="editProfileForm" class="glass modal-sheet stack">
+      <div class="modal-head">
+        <h3>Edit Profile</h3>
+        <button id="btnCloseEditProfile" class="icon-btn" type="button">×</button>
+      </div>
+      <label class="field"><span>Display Name</span><input id="editDisplayName" type="text" maxlength="40" required /></label>
+      <label class="field"><span>Username</span><input id="editUsername" type="text" maxlength="30" required /></label>
+      <label class="field"><span>Bio</span><textarea id="editBio" rows="3" maxlength="180"></textarea></label>
+      <button class="btn btn-primary btn-block" type="submit">Save Changes</button>
+    </form>
+  </div>
+
+  <!-- View Other User Modal -->
+  <div id="userModal" class="modal-overlay hidden">
+    <div class="glass modal-sheet">
+      <div class="modal-head">
+        <h3>Profile</h3>
+        <button id="btnCloseUserModal" class="icon-btn" type="button">×</button>
+      </div>
+      <div class="modal-body stack">
+        <div class="profile-card">
+          <img id="viewUserAvatar" class="avatar-lg" alt="" />
+          <h2 id="viewUserName" class="profile-name"></h2>
+          <div class="muted-xs"><span id="viewUserHandle"></span> · <span id="viewUserId"></span></div>
+          <p id="viewUserBio" class="profile-bio"></p>
+          <div class="stats-row">
+            <div><strong id="viewUserPostsCount">0</strong><span>Posts</span></div>
+            <div><strong id="viewUserFollowers">0</strong><span>Followers</span></div>
+            <div><strong id="viewUserFollowing">0</strong><span>Following</span></div>
+          </div>
+          <div class="btn-row">
+            <button id="btnFollowToggle" class="btn btn-primary btn-sm" type="button">Follow</button>
+            <button id="btnMessageUser" class="btn btn-glass btn-sm" type="button">Message</button>
+          </div>
+        </div>
+        <div id="viewUserPostsList" class="stack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Community Rules Modal -->
+  <div id="rulesModal" class="modal-overlay hidden">
+    <div class="glass modal-sheet">
+      <div class="modal-head">
+        <h3>Community Rules</h3>
+        <button id="btnCloseRules" class="icon-btn" type="button">×</button>
+      </div>
+      <div class="modal-body stack muted-sm">
+        <p><strong>1. Be respectful.</strong> No harassment, bullying, hate speech, or personal attacks.</p>
+        <p><strong>2. Protect privacy.</strong> Do not share someone else's private info, photos, or chats without consent.</p>
+        <p><strong>3. Responsible anonymous posting.</strong> Anonymous mode is for honest sharing, not abuse, scams, or spam.</p>
+        <p><strong>4. Keep it safe.</strong> No explicit, violent, illegal, or harmful content.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
